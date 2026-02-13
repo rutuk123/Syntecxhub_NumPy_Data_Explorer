@@ -1,0 +1,71 @@
+# NumPy Data Explorer Mini Project
+
+import numpy as np
+import time
+
+print("===== NumPy Data Explorer =====\n")
+
+# 1️⃣ Create Dataset (Random Data)
+np.random.seed(42)
+data = np.random.randint(10, 100, size=(5, 4))
+
+print("Original Dataset:\n", data)
+print()
+
+# 2️⃣ Indexing & Slicing
+print("First Row:", data[0])
+print("Second Column:", data[:, 1])
+print()
+
+# 3️⃣ Mathematical Operations
+print("Dataset + 10:\n", data + 10)
+print()
+
+# 4️⃣ Axis-wise Operations
+print("Column-wise Sum:", np.sum(data, axis=0))
+print("Row-wise Sum:", np.sum(data, axis=1))
+print()
+
+# 5️⃣ Statistical Operations
+print("Mean:", np.mean(data))
+print("Median:", np.median(data))
+print("Standard Deviation:", np.std(data))
+print("Maximum Value:", np.max(data))
+print("Minimum Value:", np.min(data))
+print()
+
+# 6️⃣ Reshaping
+reshaped = data.reshape(2, 10)
+print("Reshaped (2x10):\n", reshaped)
+print()
+
+# 7️⃣ Broadcasting
+print("Adding [1,2,3,4] to each row:\n", data + np.array([1,2,3,4]))
+print()
+
+# 8️⃣ Save & Load
+np.save("dataset.npy", data)
+loaded_data = np.load("dataset.npy")
+
+print("Loaded Dataset from File:\n", loaded_data)
+print()
+
+# 9️⃣ Performance Comparison
+
+# Python List
+list_data = list(range(1000000))
+start = time.time()
+list_result = [x * 2 for x in list_data]
+list_time = time.time() - start
+
+# NumPy Array
+array_data = np.arange(1000000)
+start = time.time()
+array_result = array_data * 2
+numpy_time = time.time() - start
+
+print("Performance Comparison:")
+print("Python List Time:", list_time)
+print("NumPy Array Time:", numpy_time)
+
+print("\n===== Project Completed Successfully =====")
